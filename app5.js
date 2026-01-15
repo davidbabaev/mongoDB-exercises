@@ -69,7 +69,7 @@ const getAllProducts = async () => {
 const getAllOrders = async () => {
     try{
         const orders = await Order.find();
-        console.log(orders);
+        console.log(JSON.stringify(orders, null, 2));
     }
     catch(err){
         console.log(err.message);
@@ -80,6 +80,44 @@ const getOneUser = async (id) => {
     try{
         const oneUser = await User.findById(id);
         console.log(oneUser);
+    }
+    catch(err){
+        console.log(err.message);
+    }
+}
+
+const updateOneUser = async (id, updateData) => {
+    try{
+        const userUpdated = await User.findByIdAndUpdate(id, updateData)
+        console.log(userUpdated);
+           
+    }
+    catch(err){
+        console.log(err.message);
+    }
+}
+
+const deleteManyUsers = async (usersDelete) => {
+    try{
+        await User.deleteMany(usersDelete)
+    }
+    catch(err){
+        console.log(err.message);
+    }
+}
+
+const deleteManyOrders = async (orderDelete) => {
+    try{
+        await Order.deleteMany(orderDelete)
+    }
+    catch(err){
+        console.log(err.message);
+    }
+}
+
+const deleteManyProducts = async (productDelete) => {
+    try{
+        await Product.deleteMany(productDelete)
     }
     catch(err){
         console.log(err.message);
@@ -110,9 +148,9 @@ const runApp = async () => {
         }
     ];
 
-    for(const user of users){
-        await postNewUser(user)
-    }
+    // for(const user of users){
+    //     await postNewUser(user)
+    // }
 
 
     const products = [
@@ -136,9 +174,9 @@ const runApp = async () => {
         },
     ];
 
-    for(const product of products){
-        await postNewProduct(product)
-    }
+    // for(const product of products){
+    //     await postNewProduct(product)
+    // }
 
     const orders = [
         {
@@ -159,15 +197,26 @@ const runApp = async () => {
         },
     ];
     
-    for(const order of orders){
-        await postNewOrder(order)
-    }
+    // for(const order of orders){
+    //     await postNewOrder(order)
+    // }
 
-    await getAllUsers();
+    // await getAllProducts();
+    // await getAllOrders();
+    
+    // await getOneUser('69690f96f6ccd1dfeb3bcdfc');
+    // await updateOneUser('69690fd4bbad8f83448662bf', {userName: 'NewSisra', lastName: 'NewCohen'})
+    // await getOneUser('69690fd4bbad8f83448662bf');
+    
+    // await deleteManyUsers({userName: 'NewSisra'});
+    // await deleteManyUsers({firstName: 'Avi'});
+    // await deleteManyOrders({status: "pending"})
+    // await deleteManyProducts({productName: 'Car'});
+
+
+    // await getAllUsers();
+    // await getAllOrders();
     await getAllProducts();
-    await getAllOrders();
-
-    await getOneUser(User._id);
 };
 
 
